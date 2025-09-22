@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: rgb(5, 28, 78);
+            margin: 0;
+            padding: 0;
+            height: 90vh;
+            text-align: center;
+        }
+
+        .cart {
+            height: 80vh;
+            width: 70vh;
+            background-color: rgb(226, 151, 251);
+            border: 2px solid rgb(255, 252, 252);
+            border-radius: 5px;
+            margin: auto;
+            margin-top: 5vh;
+            padding: 20px;
+            box-shadow: 0px 0px 10px 10px rgb(84, 164, 243);
+
+        }
+
+        #button {
+            background-color: rgb(5, 208, 35);
+            border-color: rgb(5, 208, 35);
+            ;
+            color: white;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .loworhigh {
+            width: 100%;
+            text-align: center;
+            color: rgb(255, 255, 255);
+        }
+
+        form {
+            background-color: white;
+            padding: 15px;
+            width: 250px;
+            margin: auto;
+            box-shadow: 0px 0px 5px 5px rgb(134, 134, 134);
+        }
+
+        #input {
+            padding: 5px;
+            width: 30vh;
+        }
+
+        #new {
+            width: 30px;
+            background-color: rgb(5, 208, 35);
+            border-color: rgb(5, 208, 35);
+            padding: 10px;
+            color: white;
+            cursor: pointer;
+            margin: auto;
+        }
+
+        .result {
+            width: 100%;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cart">
+        <h1>Number Gessing Game</h1>
+        <p>Guess number between 1to 100</p>
+        <form action="">
+            <label for="input">Enter your Guess number</label><br><br>
+            <input type="text" id="input"><br><br>
+            <input type="submit" id="button" value="Submit"><br>
+        </form>
+
+        <div class="result">
+            <p>previous numbers : <span id="previous"></span></p>
+            <p>Remainnig numbers : <span id="remainning">10</span></p>
+
+        </div>
+        <div class="loworhigh"></div>
+
+    </div>
+
+    <script>
+        let random = parseInt(Math.random() * 100 + 1)
+
+        const input = document.querySelector('#input')
+        const result = document.querySelector('.result')
+        const previous = document.querySelector('#previous')
+        const remainning = document.querySelector('#remainning')
+        const loworhigh = document.querySelector('.loworhigh')
+        const p = document.createElement('p')
+
+        let number = 1
+
+        let array = []
+        let game = true
+
+        if (game) {
+            addEventListener('submit', function (e) {
+                e.preventDefault()
+                const guess = parseInt(input.value)
+                valid(guess)
+
+
+            });
+        }
+
+
+        function valid(guess) {
+            if (guess < 1 || guess > 100 || isNaN(guess)) {
+                alert("invalide guess !!!")
+                input.value = ''
+            }
+
+            else {
+                if (array.includes(guess)) {
+                    display("You already guessed this number !!!")
+                    input.value = ''
+                    return;
+                }
+                array.push(guess);
+
+                check(guess);
+                displaystore(guess);
+            }
+        }
+
+
+        function check(guess) {
+            if (guess === random) {
+                display("Finally you guessted right !!!")
+                 input.value = ''
+                end()
+            }
+            else if (guess > random) {
+                display("number is too high")
+            }
+            else if (guess < random) {
+                display("number is too low")
+            }
+        }
+
+        function displaystore(guess) {
+            input.value = ''
+            previous.innerHTML = array
+            number++;
+            remainning.innerHTML = ` ${11 - number}`
+           
+            if (number === 11) {
+                display("Game is Over! Random number was " + random);
+                end();
+            }
+
+        }
+
+        function display(message) {
+            loworhigh.innerHTML = `<h2>${message} </h2>`
+        }
+
+        function end() {
+            input.value = ''
+            input.setAttribute('disabled', '')
+            p.innerHTML = `<h4 id="new">Start</h4>`
+            loworhigh.appendChild(p)
+            game = false
+            start()
+
+        }
+        function start() {
+            const newbut = document.querySelector('#new')
+            newbut.addEventListener('click', function () {
+                random = parseInt(Math.random() * 100 + 1)
+                array = []
+                number = 1
+                previous.innerHTML = " "
+                remainning.innerHTML = ` ${11 - number}`
+                input.removeAttribute('disabled')
+                loworhigh.removeChild(p)
+                loworhigh.innerHTML = ' '
+                game = true
+            })
+        }
+    </script>
+</body>
+
+</html>
